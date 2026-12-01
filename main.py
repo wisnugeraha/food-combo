@@ -29,8 +29,23 @@ def emit():
         f.write(LINE + "\n")
 
 
+def confirm():
+    """Re-read /output/entry.txt and exit 1 on mismatch."""
+    with open(OUT, "r", encoding="utf-8") as f:
+        content = f.read()
+    if content != LINE + "\n":
+        sys.exit(1)
+
+
+def report():
+    """Print the entry line's char count."""
+    print(f"entry chars: {len(LINE)} (max {MAX})")
+
+
 def main():
     emit()
+    confirm()
+    report()
 
 
 if __name__ == "__main__":
